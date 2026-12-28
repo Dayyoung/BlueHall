@@ -1,0 +1,6 @@
+{
+  "name": "블루홀 : 대탐험 & 동물도감 (Blue Hole: Grand Expedition & Atlas)",
+  "description": "블루홀 심해와 광활한 초원·산악·극지, 대기권 너머 외계 행성까지 탐험하며 살아있는 야생 생태계와 생물 144종을 관찰하고 동물도감책에 기록하는 오픈소스 웹 어드벤처 게임입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
