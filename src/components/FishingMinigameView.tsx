@@ -11,6 +11,7 @@ import {
   stepFishingMinigame,
 } from '../game/fishingMinigame';
 import { drawDetailedFishSprite } from '../game/pixelArt';
+import { preloadCreatureSprites } from '../game/creatureSprites';
 import { sound } from '../game/sound';
 import { Language, getTranslations } from '../game/i18n';
 
@@ -139,6 +140,8 @@ export const FishingMinigameView: React.FC<FishingMinigameViewProps> = ({
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+
+    preloadCreatureSprites();
 
     let rafId = 0;
     let lastTs = performance.now();

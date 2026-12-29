@@ -14,6 +14,7 @@ import {
   drawSkyAirplaneSprite,
   drawSpaceshipSprite,
 } from '../game/pixelArt';
+import { preloadCreatureSprites } from '../game/creatureSprites';
 import { SettingsHamburgerMenu } from './SettingsHamburgerMenu';
 import {
   AtmosphereLayerId,
@@ -461,6 +462,7 @@ export const OceanDiveCanvas: React.FC<OceanDiveCanvasProps> = ({
       canvasRect = canvas.getBoundingClientRect();
     };
     updateCanvasSize();
+    preloadCreatureSprites();
 
     const resizeObserver = new ResizeObserver(() => {
       updateCanvasSize();

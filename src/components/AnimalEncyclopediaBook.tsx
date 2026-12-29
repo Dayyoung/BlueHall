@@ -10,6 +10,7 @@ import {
   resolveSpeciesHuntDestination,
 } from '../game/encyclopedia';
 import { drawDetailedFishSprite } from '../game/pixelArt';
+import { preloadCreatureSprites, subscribeCreatureSpriteLoad } from '../game/creatureSprites';
 import { FishSpecies, InventoryItem, computePhysiqueScaledMaxHp } from '../game/rules';
 import { Language, getTranslations } from '../game/i18n';
 
@@ -165,11 +166,14 @@ const CreatureSpecimenCanvas: React.FC<{
     canvas.height = Math.round(height * dpr);
 
     if (!animated) {
-      ctx.save();
-      ctx.scale(dpr, dpr);
-      paintSpecimenFrame(ctx, width, height, species, backdropTheme, 0.85);
-      ctx.restore();
-      return;
+      const renderStatic = () => {
+        ctx.save();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        paintSpecimenFrame(ctx, width, height, species, backdropTheme, 0.85);
+        ctx.restore();
+      };
+      renderStatic();
+      return subscribeCreatureSpriteLoad(species.id, renderStatic);
     }
 
     let rafId = 0;
@@ -205,6 +209,10 @@ export const AnimalEncyclopediaBook: React.FC<AnimalEncyclopediaBookProps> = ({
   onJumpToHuntSpecies,
   initialSpeciesId = null,
 }) => {
+  useEffect(() => {
+    preloadCreatureSprites();
+  }, []);
+
   const t = getTranslations(lang);
   const allEntries = useMemo(() => getAllEncyclopediaEntries(), []);
   const chapterCounts = useMemo(() => getEncyclopediaChapterCounts(allEntries), [allEntries]);

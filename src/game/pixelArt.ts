@@ -7,6 +7,7 @@
 
 import { FISH_CATALOG, FishSpecies, WeaponType } from './rules';
 import { drawRealMarineModel } from './marineModels';
+import { drawCreatureSpriteImage } from './creatureSprites';
 
 function getCreatureGrimaceHeadAnchor(species: FishSpecies): { x: number; y: number; scale: number } {
   const r = species.radius;
@@ -314,6 +315,11 @@ function drawDetailedFishSpriteCore(
   isFlashing: boolean,
   aiState: 'patrol' | 'windup' | 'attack' | 'cooldown' = 'patrol'
 ): void {
+  // Nano Banana 3 transparent PNG sprite (falls back to Canvas2D below if unmapped or still loading)
+  if (drawCreatureSpriteImage(ctx, species, phaseOffset, isFlashing, aiState)) {
+    return;
+  }
+
   // Upgraded studio-grade volumetric 2.5D marine models (all 34 new real marine species + 31 upgraded ocean icons)
   if (drawRealMarineModel(ctx, species, phaseOffset, isFlashing, aiState)) {
     return;
