@@ -216,7 +216,7 @@ function getOrStartSpriteEntry(speciesId: string): CachedSpriteEntry | null {
     entry!.status = 'error';
     entry!.listeners.clear();
   };
-  img.src = `/assets/creatures/${spec.fileName}`;
+  img.src = `/assets/creatures/${spec.fileName}?v=2`;
 
   return entry;
 }
@@ -255,12 +255,34 @@ function getWhiteFlashCanvas(entry: CachedSpriteEntry): HTMLCanvasElement | null
   }
 }
 
+const PRIORITY_PRELOAD_IDS = [
+  'clownfish',
+  'bluetang',
+  'rainbow_fish',
+  'golden_goldfish',
+  'pufferfish',
+  'reef_squid',
+  'stingray',
+  'yellowfin_tuna',
+  'sea_turtle',
+  'sea_urchin_jelly',
+  'lionfish',
+  'great_white_shark',
+  'humpback_whale',
+  'minke_whale',
+  'anglerfish',
+  'leafy_seadragon',
+  'sea_angel_clione',
+  'moon_jellyfish_real',
+];
+
 /**
- * Preloads generated creature sprite PNGs into browser image cache.
+ * Preloads priority creature sprite PNGs into browser image cache without flooding HTTP connections.
+ * Remaining species load automatically on-demand when drawn.
  */
 export function preloadCreatureSprites(speciesIds?: string[]): void {
   if (typeof window === 'undefined' || typeof Image === 'undefined') return;
-  const targets = speciesIds ?? Object.keys(CREATURE_SPRITE_MANIFEST);
+  const targets = speciesIds ?? PRIORITY_PRELOAD_IDS;
   for (const id of targets) {
     getOrStartSpriteEntry(id);
   }
